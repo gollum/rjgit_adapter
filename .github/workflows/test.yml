@@ -1,12 +1,16 @@
 name: JRuby Build
-on: [push, pull_request]
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         ruby:
-          - jruby-9.2
           - jruby-9.4
           - jruby-10.1
     steps:
