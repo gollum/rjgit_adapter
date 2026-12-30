@@ -343,7 +343,15 @@ module Gollum
       def current_tree
         @current_tree
       end
-      
+
+      # Determines whether a path in the working directory has been modified compared to the index: i.e., is new, or has new content.
+      # The purpose of this method is to determine whether it is safe to overwrite a path with information from the index.
+      # Hence, when path does not exist in the workdir, this method returns false.
+      def workdir_path_modified?(path)
+        return false if @index.jrepo.isBare
+        status = org.eclipse.jgit.api.Git.new(@index.jrepo).status.addPath(path).call
+        status.getModified.contains(path) || status.getUntracked.contains(path)
+      end 
     end
     
     class Ref
