@@ -434,7 +434,7 @@ module Gollum
         git.log(Gollum::Git.canonicalize(ref), path, options)
       end
       
-      def lstree(sha, path='/', options={})
+      def lstree(sha, path=nil, options={})
         entries = RJGit::Porcelain.ls_tree(@repo.jrepo, path, @repo.find(sha, :tree), {:recursive => options[:recursive]})
         entries.map! do |entry| 
           entry[:mode] = entry[:mode]
